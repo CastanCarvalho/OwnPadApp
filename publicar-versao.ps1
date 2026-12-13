@@ -26,7 +26,7 @@ Copy-Item $exe.FullName (Join-Path $tmp "OwnPad-Setup-x64.exe") -Force
 Copy-Item (Join-Path $apkDir "app-release.apk") (Join-Path $tmp "OwnPad.apk") -Force
 
 $tag    = "pc-$verPc-android-$verApp"
-$titulo = "PC $verPc · Android $verApp"
+$titulo = "PC $verPc - Android $verApp"
 $corpo  = "PC: $verPc`nAndroid: $verApp`n`n$Notas"
 
 Write-Host "Publicando $titulo (tag $tag)"
