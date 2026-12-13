@@ -18,6 +18,7 @@
     // Inglês para quem escolheu inglês ou tem o navegador em outro idioma (a escolha nas bandeirinhas vale mais).
     try { const s = localStorage.getItem("ownpad-lang"); if (s === "en" || (!s && !/^pt/i.test(navigator.language))) location.replace("en/" + location.hash); } catch (e) {}
   </script>
+  <script data-goatcounter="https://ownpad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top">
@@ -113,7 +114,7 @@
             <li>Se o OwnPad já estiver aberto, saia pela bandeja antes de atualizar.</li>
             <li>O Windows pode avisar "O Windows protegeu o computador": clique em <em>Mais informações</em> › <em>Executar assim mesmo</em>.</li>
           </ul>
-          <a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad-Setup-x64.exe"><span class="ic" data-ic="download" data-cor="currentColor"></span>Baixar para Windows</a>
+          <a class="btn btn-primary" data-goatcounter-click="baixar-windows" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad-Setup-x64.exe"><span class="ic" data-ic="download" data-cor="currentColor"></span>Baixar para Windows</a>
         </div>
         <div class="card">
           <h3><span class="ic" data-ic="x:brand-android" data-cor="#3ddc84"></span>Android</h3>
@@ -123,7 +124,7 @@
             <li>Abra o arquivo baixado no celular e permita "instalar apps desconhecidos" para o navegador quando pedir.</li>
             <li>Em breve também na Google Play.</li>
           </ul>
-          <a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad.apk"><span class="ic" data-ic="download" data-cor="currentColor"></span>Baixar APK</a>
+          <a class="btn btn-primary" data-goatcounter-click="baixar-apk" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad.apk"><span class="ic" data-ic="download" data-cor="currentColor"></span>Baixar APK</a>
         </div>
       </div>
       <p class="note">Versões anteriores e notas de cada versão: <a href="https://github.com/CastanCarvalho/OwnPadApp/releases">todas as versões</a>.</p>
