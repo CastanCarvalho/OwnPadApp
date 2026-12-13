@@ -35,7 +35,7 @@ header.top {
 header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 18px; }
 .brand img { width: 32px; height: 32px; }
-header.top nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
+header.top nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 header.top nav a:hover, header.top nav a[aria-current] { color: var(--text); }
 @media (max-width: 640px) { header.top nav .opt { display: none; } }
@@ -51,7 +51,7 @@ header.top nav a:hover, header.top nav a[aria-current] { color: var(--text); }
 .btn-primary:hover { background: #6a48ff; }
 .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
 .btn-ghost:hover { background: var(--surface-2); }
-.btn svg { width: 20px; height: 20px; flex: none; }
+.btn .ic { font-size: 20px; }
 
 /* Herói */
 .hero { padding: 72px 0 56px; }
@@ -78,7 +78,11 @@ h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 12px 0 16px; l
   display: grid; place-items: center; font-size: 11px; color: var(--muted); text-align: center;
   position: relative; overflow: hidden;
 }
-.key b { display: block; font-size: 20px; line-height: 1; margin-bottom: 4px; }
+.key { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .12s; }
+.key.tap { animation: aperta .22s ease-out; }
+@keyframes aperta { 40% { transform: scale(.92); } }
+.key > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.key .ic { font-size: 22px; color: var(--text); }
 .key.on { background: var(--accent-soft); color: #fff; }
 .key.red { background: #5a1d26; color: #ffd6dc; }
 .key.slider { grid-row: span 3; background: var(--surface); padding: 8px 0; }
@@ -100,7 +104,7 @@ h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .card h3 { margin: 0 0 6px; font-size: 18px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
-.card .ico { font-size: 26px; margin-bottom: 8px; display: block; }
+.card .ic, .steps .ic { font-size: 28px; margin-bottom: 10px; color: var(--accent-text); }
 
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
@@ -152,3 +156,22 @@ footer.bottom .wrap { display: flex; gap: 24px; flex-wrap: wrap; align-items: ce
 footer.bottom nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
 footer.bottom a { color: var(--muted); }
 footer.bottom a:hover { color: var(--text); }
+
+/* Ícones da biblioteca do OwnPad (assets/icones.js) */
+.ic { display: inline-block; width: 1em; height: 1em; line-height: 0; flex: none; }
+.ic svg { width: 1em; height: 1em; display: block; overflow: visible; }
+.ic g, .ic path { transform-box: view-box; transform-origin: 12px 12px; }
+.ic .extra { opacity: 0; }
+.steps li .ic { display: block; }
+.steps li::before { float: right; margin: 0; }
+.dl .card h3 .ic { font-size: 24px; }
+.flow .node { display: flex; align-items: center; gap: 12px; text-align: left; }
+.flow .node .ic { font-size: 28px; color: var(--accent-text); }
+.flow .arrow .ic { font-size: 22px; display: block; margin: 0 auto 2px; }
+
+/* Seletor de idioma (bandeirinhas) */
+.lang { display: flex; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.lang a { display: grid; place-items: center; width: 34px; height: 26px; border-radius: 6px; opacity: .55; }
+.lang a:hover { opacity: 1; background: var(--surface-2); }
+.lang a[aria-current] { opacity: 1; background: var(--surface-2); }
+.lang svg { width: 22px; height: 15px; border-radius: 2px; display: block; }

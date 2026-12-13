@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OwnPad: turn your phone into a control deck for your PC</title>
+  <meta name="description" content="OwnPad turns an Android phone into a Stream Deck-style control deck for your Windows PC: shortcuts, keys, per-app volume and OBS, with low latency and zero FPS cost. Free.">
+  <meta property="og:title" content="OwnPad">
+  <meta property="og:description" content="Your Android phone becomes a control deck for your PC. Shortcuts, per-app volume and OBS, with low latency.">
+  <meta property="og:image" content="../assets/icon.png">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="alternate" hreflang="pt-BR" href="https://castancarvalho.github.io/OwnPadApp/">
+  <link rel="alternate" hreflang="en-US" href="https://castancarvalho.github.io/OwnPadApp/en/">
+  <link rel="alternate" hreflang="x-default" href="https://castancarvalho.github.io/OwnPadApp/en/">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.png" alt="">OwnPad</a>
+    <nav>
+      <a class="opt" href="#how-it-works">How it works</a>
+      <a class="opt" href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a class="opt" href="support.html">Support</a>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="../" hreflang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.8 18 7 10 12.2 2 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.2" fill="#002776"/></svg></a>
+        <a href="./" hreflang="en-US" aria-current="true" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" preserveAspectRatio="none"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.69h19M0 4.23h19M0 5.77h19M0 7.31h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">For gamers, streamers and devs</div>
+        <h1>Your phone becomes a control deck for your PC.</h1>
+        <p class="lead">OwnPad shows buttons and sliders on your old (or new) Android phone, and a lightweight Windows app runs the actions: shortcuts, keys, programs, per-app volume and OBS Studio. No account, no cloud, everything stays on your network.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download">Download for free</a>
+          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="note">Windows 10 or 11 · Android 6 or newer · same Wi‑Fi network</p>
+      </div>
+      <div class="phone" aria-label="Sample deck: tap the buttons">
+        <div class="key on"><div><span class="ic" data-ic="obs"></span>Scene: Game</div></div>
+        <div class="key"><div><span class="ic" data-ic="discord"></span>Discord</div></div>
+        <div class="key red"><div><span class="ic" data-ic="record"></span>Recording</div></div>
+        <div class="key"><div><span class="ic" data-ic="mic-off"></span>Mute</div></div>
+        <div class="key slider"><span>Discord</span></div>
+        <div class="key"><div><span class="ic" data-ic="spotify"></span>Music</div></div>
+        <div class="key"><div><span class="ic" data-ic="screenshot"></span>Screenshot</div></div>
+        <div class="key on"><div><span class="ic" data-ic="live"></span>Live</div></div>
+        <div class="key"><div><span class="ic" data-ic="keyboard"></span>Ctrl+Shift+M</div></div>
+        <div class="key"><div><span class="ic" data-ic="chrome"></span>Browser</div></div>
+        <div class="key"><div><span class="ic" data-ic="steam"></span>Steam</div></div>
+        <div class="key"><div><span class="ic" data-ic="vscode"></span>Code</div></div>
+        <div class="key"><div><span class="ic" data-ic="folder"></span>Projects</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">The phone only draws the buttons and sends your taps. All the logic runs in the PC app, which sits quietly in the Windows system tray.</p>
+      <ol class="steps">
+        <li><span class="ic" data-ic="desktop"></span><h3>Install on your PC</h3><p>Run the Windows installer. OwnPad lives in the system tray, next to the clock, and can start with Windows.</p></li>
+        <li><span class="ic" data-ic="x:device-mobile"></span><h3>Install on your phone</h3><p>Install the Android app. It even runs on old devices with Android 6.</p></li>
+        <li><span class="ic" data-ic="x:qrcode"></span><h3>Pair with a QR code</h3><p>On the PC, open "Pair phone" and scan the QR code with the app. The PC asks "Allow this phone?" and only connects if you confirm.</p></li>
+        <li><span class="ic" data-ic="wand"></span><h3>Build your buttons</h3><p>In the PC's profile editor, drag buttons around and pick icons, images and actions. Changes show up on the phone instantly.</p></li>
+      </ol>
+      <div class="flow">
+        <div class="node"><span class="ic" data-ic="x:device-mobile"></span><div>Phone<small>shows buttons, sends taps</small></div></div>
+        <div class="arrow"><span class="ic" data-ic="wifi"></span>Local Wi‑Fi<small>encrypted</small></div>
+        <div class="node"><span class="ic" data-ic="desktop"></span><div>Windows PC<small>profiles, actions, audio, OBS</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">Built for speed: 18 ms measured latency over Wi‑Fi and zero FPS cost in your games.</p>
+      <div class="grid">
+        <div class="card"><span class="ic" data-ic="keyboard"></span><h3>Keys and shortcuts</h3><p>Buttons that hold real keys (great for games) or fire shortcuts, text, sequences, programs, URLs and media controls.</p></div>
+        <div class="card"><span class="ic" data-ic="equalizer"></span><h3>Per-app volume</h3><p>Sliders for system volume, your microphone and each app (Discord, Spotify, your game), synced both ways.</p></div>
+        <div class="card"><span class="ic" data-ic="obs"></span><h3>OBS Studio</h3><p>Switch scenes, record, stream, mute sources and adjust volumes, with live state on the buttons. Just turn on the OBS WebSocket server.</p></div>
+        <div class="card"><span class="ic" data-ic="layout"></span><h3>Profiles, pages and folders</h3><p>One profile for each use, switching automatically based on the app in focus on your PC.</p></div>
+        <div class="card"><span class="ic" data-ic="sparkles"></span><h3>Icons, images and GIFs</h3><p>Nearly 300 icons for apps, games and actions that move when tapped, plus your own images and GIFs.</p></div>
+        <div class="card"><span class="ic" data-ic="lock"></span><h3>Private and secure</h3><p>QR pairing confirmed on the PC and an encrypted (TLS) connection. Nothing leaves your network: no account, no ads, no tracking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">Install both parts: the PC app and the phone app. The links below always point to the latest version.</p>
+      <div class="dl">
+        <div class="card">
+          <h3><span class="ic" data-ic="windows"></span>Windows</h3>
+          <div class="meta" id="meta-pc">Windows 10 or 11 (64-bit)</div>
+          <ul>
+            <li>About a 3 MB installer.</li>
+            <li>If OwnPad is already running, quit it from the tray before updating.</li>
+            <li>Windows may show "Windows protected your PC": click <em>More info</em> › <em>Run anyway</em>.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad-Setup-x64.exe"><span class="ic" data-ic="download" data-cor="currentColor"></span>Download for Windows</a>
+        </div>
+        <div class="card">
+          <h3><span class="ic" data-ic="x:brand-android" data-cor="#3ddc84"></span>Android</h3>
+          <div class="meta" id="meta-apk">Android 6.0 or newer</div>
+          <ul>
+            <li>About a 2 MB APK file.</li>
+            <li>Open the downloaded file on your phone and allow "install unknown apps" for your browser when asked.</li>
+            <li>Coming soon to Google Play.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad.apk"><span class="ic" data-ic="download" data-cor="currentColor"></span>Download APK</a>
+        </div>
+      </div>
+      <p class="note">Older versions and release notes: <a href="https://github.com/CastanCarvalho/OwnPadApp/releases">all releases</a>. The app is currently in Brazilian Portuguese.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Does it need internet?</summary><p>No. The phone and the PC talk directly over your local network (the same Wi‑Fi). The internet is only used if you create a button that opens a website.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. OwnPad has no account, no login and no server of its own.</p></details>
+      <details><summary>Does it slow down my games?</summary><p>No. The PC app doesn't poll anything in the background: it only reacts to Windows events, and the settings window only exists while it's open.</p></details>
+      <details><summary>The phone can't find the PC. What now?</summary>
+        <ul>
+          <li>Make sure both are on the same Wi‑Fi (guest networks usually isolate devices).</li>
+          <li>The first time, allow OwnPad through Windows Firewall on private networks.</li>
+          <li>On Android 17 or newer, allow local network access when the app asks.</li>
+        </ul>
+      </details>
+      <details><summary>Does it work with more than one phone?</summary><p>Yes. You can pair several phones and remove any of them at any time in the PC app.</p></details>
+      <details><summary>What about Mac, Linux or iPhone?</summary><p>For now, only Windows on the PC and Android on the phone.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 OwnPad</span>
+    <nav>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/CastanCarvalho/OwnPadApp/releases">Releases</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/icones.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

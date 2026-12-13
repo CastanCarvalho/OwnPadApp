@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · OwnPad</title>
+  <meta name="description" content="Help, common problems and contact for OwnPad.">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="alternate" hreflang="pt-BR" href="https://castancarvalho.github.io/OwnPadApp/suporte.html">
+  <link rel="alternate" hreflang="en-US" href="https://castancarvalho.github.io/OwnPadApp/en/support.html">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.png" alt="">OwnPad</a>
+    <nav>
+      <a href="./#download">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="../suporte.html" hreflang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.8 18 7 10 12.2 2 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.2" fill="#002776"/></svg></a>
+        <a href="support.html" hreflang="en-US" aria-current="true" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" preserveAspectRatio="none"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.69h19M0 4.23h19M0 5.77h19M0 7.31h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <h1>Support</h1>
+    <p>Need help, found a bug or have an idea? Get in touch:</p>
+    <p><a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/issues/new">Open an issue</a></p>
+    <p>Tell us which version of the PC app and the phone app you use (shown in Settings on the PC) and your phone model. If you can, attach that day's log, found in <code>%APPDATA%\OwnPad\logs</code>. Issues may be written in English or Portuguese.</p>
+
+    <h2>Getting started</h2>
+    <ol>
+      <li><a href="./#download">Download and install</a> OwnPad on your PC and on your phone.</li>
+      <li>On the PC, click the OwnPad icon in the system tray and open <strong>Parear celular</strong> (Pair phone).</li>
+      <li>On the phone, open OwnPad and scan the QR code (or scan it with the system camera).</li>
+      <li>On the PC, answer <strong>Permitir</strong> (Allow) in the "Permitir este celular?" (Allow this phone?) window.</li>
+      <li>Build your buttons under <strong>Perfis</strong> (Profiles) in the PC app and save.</li>
+    </ol>
+    <p class="updated">The app is currently in Brazilian Portuguese; menu names are shown in Portuguese with the English meaning in parentheses.</p>
+
+    <h2>Common problems</h2>
+    <details><summary>The phone can't find the PC</summary>
+      <ul>
+        <li>Both must be on the same Wi‑Fi network. Guest networks and some routers with "client isolation" block the connection.</li>
+        <li>Allow OwnPad through Windows Firewall for private networks, and set your network as private in Windows settings.</li>
+        <li>On Android 17 or newer, allow local network access when the app asks (or under Settings › Apps › OwnPad › Permissions).</li>
+      </ul>
+    </details>
+    <details><summary>The QR code expired</summary><p>Each QR code is valid for 5 minutes and can be used only once. Leave "Pair phone" and open it again to get a new one.</p></details>
+    <details><summary>Windows says "Windows protected your PC"</summary><p>The installer doesn't have a paid code-signing certificate yet. Click <em>More info</em> › <em>Run anyway</em>. Always download from this site or from the GitHub releases page.</p></details>
+    <details><summary>Android won't let me install the APK</summary><p>When you open the file, Android asks you to allow "install unknown apps" for your browser or file manager. You can allow it just for this installation.</p></details>
+    <details><summary>OBS buttons don't work</summary><p>In OBS Studio, open Tools › WebSocket Server Settings and enable the server. OwnPad connects to OBS on the same PC automatically.</p></details>
+    <details><summary>A key doesn't work in a game running as administrator</summary><p>Windows doesn't let a regular program send keys to a program running as administrator. In that case, run OwnPad as administrator too.</p></details>
+    <details><summary>How to update</summary><p>On the PC, quit OwnPad from the tray (right-click › Sair/Quit) and run the new installer. On the phone, install the new APK over the old one; your pairings are kept.</p></details>
+    <details><summary>How to remove everything</summary><p>See "How to delete your data" in the <a href="privacy.html#delete">privacy policy</a>.</p></details>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 OwnPad</span>
+    <nav>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/icones.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
