@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suporte · OwnPad</title>
+  <meta name="description" content="Ajuda, problemas comuns e contato do OwnPad.">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">OwnPad</a>
+    <nav>
+      <a href="./#baixar">Baixar</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="suporte.html" aria-current="page">Suporte</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <h1>Suporte</h1>
+    <p>Precisa de ajuda, achou um erro ou tem uma ideia? Fale com a gente:</p>
+    <p><a class="btn btn-primary" href="https://github.com/CastanCarvalho/OwnPadApp/issues/new">Abrir um chamado</a></p>
+    <p>Conte qual versão do app do PC e do celular você usa (estão em Configurações no PC) e o modelo do celular. Se puder, anexe o log do dia, que fica em <code>%APPDATA%\OwnPad\logs</code>.</p>
+
+    <h2>Primeiros passos</h2>
+    <ol>
+      <li><a href="./#baixar">Baixe e instale</a> o OwnPad no PC e no celular.</li>
+      <li>No PC, clique no ícone do OwnPad na bandeja e abra <strong>Parear celular</strong>.</li>
+      <li>No celular, abra o OwnPad e leia o QR code (ou leia com a câmera do sistema).</li>
+      <li>No PC, responda <strong>Permitir</strong> na janela "Permitir este celular?".</li>
+      <li>Monte seus botões em <strong>Perfis</strong> no app do PC e salve.</li>
+    </ol>
+
+    <h2>Problemas comuns</h2>
+    <details><summary>O celular não encontra o PC</summary>
+      <ul>
+        <li>Os dois precisam estar na mesma rede Wi‑Fi. Redes de visitantes e alguns roteadores com "isolamento de clientes" impedem a conexão.</li>
+        <li>Permita o OwnPad no Firewall do Windows para redes privadas, e marque sua rede como privada nas configurações do Windows.</li>
+        <li>No Android 17 ou mais novo, permita o acesso à rede local quando o app pedir (ou em Configurações › Apps › OwnPad › Permissões).</li>
+      </ul>
+    </details>
+    <details><summary>O QR code expirou</summary><p>Cada QR vale por 5 minutos e uma única vez. Saia e entre de novo em "Parear celular" para gerar outro.</p></details>
+    <details><summary>O Windows diz "O Windows protegeu o computador"</summary><p>O instalador ainda não tem assinatura digital paga. Clique em <em>Mais informações</em> › <em>Executar assim mesmo</em>. Baixe sempre deste site ou da página de versões no GitHub.</p></details>
+    <details><summary>O Android não deixa instalar o APK</summary><p>Ao abrir o arquivo, o Android pede para permitir "instalar apps desconhecidos" para o navegador ou gerenciador de arquivos. Permita só para essa instalação, se preferir.</p></details>
+    <details><summary>Os botões do OBS não funcionam</summary><p>No OBS Studio, abra Ferramentas › Configurações do servidor WebSocket e ligue o servidor. O OwnPad conecta sozinho ao OBS no mesmo PC.</p></details>
+    <details><summary>Uma tecla não funciona num jogo aberto como administrador</summary><p>O Windows não deixa um programa comum enviar teclas para um programa aberto como administrador. Rode o OwnPad também como administrador nesse caso.</p></details>
+    <details><summary>Como atualizar</summary><p>No PC, saia do OwnPad pela bandeja (botão direito › Sair) e rode o instalador novo. No celular, instale o APK novo por cima; seus pareamentos continuam.</p></details>
+    <details><summary>Como remover tudo</summary><p>Veja "Como apagar seus dados" na <a href="privacidade.html#apagar">política de privacidade</a>.</p></details>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 OwnPad</span>
+    <nav>
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="termos.html">Termos de uso</a>
+      <a href="suporte.html">Suporte</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

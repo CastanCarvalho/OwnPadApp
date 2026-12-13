@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade · OwnPad</title>
+  <meta name="description" content="Política de privacidade do OwnPad para Android e Windows.">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">OwnPad</a>
+    <nav>
+      <a href="./#baixar">Baixar</a>
+      <a href="privacidade.html" aria-current="page">Privacidade</a>
+      <a href="suporte.html">Suporte</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <h1>Política de privacidade</h1>
+    <p class="updated">Última atualização: 13 de dezembro de 2026</p>
+
+    <p>Esta política vale para o app <strong>OwnPad</strong> para Android (pacote <code>app.ownpad</code>) e para o app <strong>OwnPad</strong> para Windows. Em resumo: <strong>o OwnPad não coleta, não vende e não compartilha nenhum dado seu.</strong> Não há conta, servidor próprio, anúncios, análise de uso nem relatórios de falha enviados pela internet. Tudo o que o app guarda fica nos seus próprios aparelhos.</p>
+
+    <h2>1. Como o OwnPad funciona</h2>
+    <p>O app do celular mostra botões e sliders e envia seus toques para o app do PC, que executa as ações. Os dois conversam <strong>somente pela sua rede local</strong> (o mesmo Wi‑Fi), por uma conexão criptografada (TLS) que só é aceita entre aparelhos que você pareou e confirmou no PC. Nenhuma informação passa por servidores do OwnPad ou de terceiros.</p>
+
+    <h2>2. Dados guardados no celular</h2>
+    <p>Ficam no armazenamento privado do app, que outros apps não conseguem ler, e são excluídos ao desinstalar o app. O app desativa o backup automático na nuvem do Android, então esses dados também não vão para o backup.</p>
+    <table>
+      <tr><th>Dado</th><th>Para quê</th></tr>
+      <tr><td>PCs pareados: nome do PC, endereço na rede local, porta, impressão digital do certificado e um segredo de acesso</td><td>Reconectar ao seu PC sem parear de novo e garantir que é mesmo o seu PC</td></tr>
+      <tr><td>Imagens e ícones dos botões recebidos do seu PC</td><td>Mostrar os botões sem baixá-los de novo a cada conexão</td></tr>
+      <tr><td>Preferências da tela (como a rotação)</td><td>Lembrar suas escolhas</td></tr>
+    </table>
+
+    <h2>3. Dados guardados no PC</h2>
+    <p>Ficam na pasta <code>%APPDATA%\OwnPad</code> do seu usuário do Windows e não são enviados a lugar nenhum.</p>
+    <table>
+      <tr><th>Dado</th><th>Para quê</th></tr>
+      <tr><td>Certificado e chave do PC (a chave é protegida pelo Windows)</td><td>Criptografar a conexão com os celulares</td></tr>
+      <tr><td>Celulares pareados: nome do aparelho, quando foi visto por último e apenas um <em>hash</em> do segredo de acesso</td><td>Reconhecer os celulares que você permitiu</td></tr>
+      <tr><td>Perfis, botões, ícones e imagens que você criar</td><td>O funcionamento do deck</td></tr>
+      <tr><td>Preferências da janela (tema, cor, iniciar com o Windows)</td><td>Lembrar suas escolhas</td></tr>
+      <tr><td>Registros de funcionamento (logs) diários, que podem conter nomes e endereços na rede local dos aparelhos</td><td>Ajudar a resolver problemas; ficam só no PC e só são vistos por alguém se você mesmo enviá-los</td></tr>
+    </table>
+    <p>Para trocar de perfil sozinho e controlar o volume de cada app, o app do PC verifica localmente qual programa está em foco e quais apps estão tocando som. Para controlar o OBS Studio, ele conecta ao OBS no próprio PC e pode ler a configuração do WebSocket do OBS. Essas informações são usadas na hora e não são guardadas nem enviadas.</p>
+
+    <h2>4. Permissões do Android</h2>
+    <table>
+      <tr><th>Permissão</th><th>Por que é usada</th></tr>
+      <tr><td>Câmera</td><td>Somente para ler o QR code de pareamento mostrado pelo PC, quando você toca em parear. As imagens são processadas no próprio celular e não são gravadas nem enviadas.</td></tr>
+      <tr><td>Internet, estado da rede e do Wi‑Fi, multicast</td><td>Encontrar o seu PC na rede local e conectar a ele.</td></tr>
+      <tr><td>Rede local (Android 17+)</td><td>Exigida pelo Android para falar com aparelhos da sua rede, como o seu PC.</td></tr>
+      <tr><td>Manter ativo (wake lock)</td><td>Manter o Wi‑Fi em modo de baixa latência enquanto o deck está aberto.</td></tr>
+    </table>
+
+    <h2>5. Na sua rede local</h2>
+    <p>Para que o celular encontre o PC, o app do PC anuncia na rede local (por mDNS) o nome do PC e a porta do OwnPad. Esse anúncio só alcança aparelhos da mesma rede. A conexão em si só é aceita de celulares pareados e confirmados por você.</p>
+
+    <h2>6. Compartilhamento com terceiros</h2>
+    <p>Nenhum. O OwnPad não usa bibliotecas de anúncios, análise de uso, rastreamento ou relatórios de falha. Se você criar um botão que abre um site ou um programa, quem trata os dados a partir daí é aquele site ou programa, sob a política dele.</p>
+
+    <h2 id="apagar">7. Como apagar seus dados</h2>
+    <ul>
+      <li><strong>Remover um celular:</strong> no app do PC, em Início › celulares pareados › ⋯ › Remover. Ele perde o acesso na hora.</li>
+      <li><strong>No celular:</strong> desinstale o app ou limpe os dados dele nas configurações do Android.</li>
+      <li><strong>No PC:</strong> desinstale o OwnPad e apague a pasta <code>%APPDATA%\OwnPad</code>.</li>
+    </ul>
+    <p>Como nenhum dado fica conosco, não há nada a pedir para excluir do nosso lado.</p>
+
+    <h2>8. Crianças</h2>
+    <p>O OwnPad não é direcionado a crianças e não coleta dados de ninguém, inclusive de crianças.</p>
+
+    <h2>9. Seus direitos (LGPD e GDPR)</h2>
+    <p>Como o OwnPad não coleta nem trata dados pessoais em servidores, todos os dados ficam sob o seu controle nos seus aparelhos, e você pode consultá-los, corrigi-los ou apagá-los a qualquer momento como descrito acima.</p>
+
+    <h2>10. Mudanças nesta política</h2>
+    <p>Se o OwnPad passar a tratar dados de outra forma, esta página será atualizada antes, com a nova data no topo.</p>
+
+    <h2>11. Contato</h2>
+    <p>Dúvidas sobre privacidade: abra um chamado em <a href="https://github.com/CastanCarvalho/OwnPadApp/issues">github.com/CastanCarvalho/OwnPadApp/issues</a> ou veja a página de <a href="suporte.html">suporte</a>.</p>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 OwnPad</span>
+    <nav>
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="termos.html">Termos de uso</a>
+      <a href="suporte.html">Suporte</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
