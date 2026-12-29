@@ -55,9 +55,12 @@
       <tr><td>Paired phones: device name, when it was last seen and only a <em>hash</em> of its access secret</td><td>Recognizing the phones you allowed</td></tr>
       <tr><td>Profiles, buttons, icons and images you create</td><td>Running the deck</td></tr>
       <tr><td>Window preferences (theme, color, start with Windows)</td><td>Remembering your choices</td></tr>
+      <tr><td>Claude usage, only if you turn this option on: percentage used of the 5-hour and weekly limits, how it changed and when each limit resets</td><td>Showing these numbers in the widgets</td></tr>
       <tr><td>Daily operation logs, which may include device names and local network addresses</td><td>Helping solve problems; they stay on the PC and are only seen by someone if you send them yourself</td></tr>
     </table>
     <p>To switch profiles automatically and control each app's volume, the PC app checks locally which program is in focus and which apps are playing sound. To control OBS Studio, it connects to OBS on the same PC and may read OBS's WebSocket settings. This information is used on the spot and is neither stored nor sent.</p>
+    <p><strong>Widgets:</strong> while a PC widget is on screen, the app measures CPU, memory and graphics card usage and the graphics card temperature, and shows the result on your phone over the local network. These readings are not saved.</p>
+    <p><strong>Claude usage (optional, off by default):</strong> when you turn it on, the app adds one line to the Claude Code settings on this PC, keeping a backup copy. After each response, Claude Code itself passes session information to OwnPad; we keep only the numbers listed in the table above and discard the rest. OwnPad does not read your conversations or your account password or key, and does not connect to Claude's servers. To turn it off: Settings › Widgets › Claude usage (<span lang="pt-BR">Configurações › Widgets › Consumo do Claude</span>). Do this before uninstalling, so the line is removed.</p>
 
     <h2>4. Android permissions</h2>
     <table>
