@@ -55,9 +55,12 @@
       <tr><td>Celulares pareados: nome do aparelho, quando foi visto por último e apenas um <em>hash</em> do segredo de acesso</td><td>Reconhecer os celulares que você permitiu</td></tr>
       <tr><td>Perfis, botões, ícones e imagens que você criar</td><td>O funcionamento do deck</td></tr>
       <tr><td>Preferências da janela (tema, cor, iniciar com o Windows)</td><td>Lembrar suas escolhas</td></tr>
+      <tr><td>Consumo do Claude, só se você ligar essa opção: porcentagem usada dos limites de 5 horas e da semana, sua evolução e quando cada limite zera</td><td>Mostrar esses números nos widgets</td></tr>
       <tr><td>Registros de funcionamento (logs) diários, que podem conter nomes e endereços na rede local dos aparelhos</td><td>Ajudar a resolver problemas; ficam só no PC e só são vistos por alguém se você mesmo enviá-los</td></tr>
     </table>
     <p>Para trocar de perfil sozinho e controlar o volume de cada app, o app do PC verifica localmente qual programa está em foco e quais apps estão tocando som. Para controlar o OBS Studio, ele conecta ao OBS no próprio PC e pode ler a configuração do WebSocket do OBS. Essas informações são usadas na hora e não são guardadas nem enviadas.</p>
+    <p><strong>Widgets:</strong> enquanto um widget do PC está na tela, o app mede o uso de CPU, memória e placa de vídeo e a temperatura dela, e mostra o resultado no seu celular, pela rede local. Essas medidas não são gravadas.</p>
+    <p><strong>Consumo do Claude (opcional, desligado por padrão):</strong> ao ligar, o app acrescenta uma linha à configuração do Claude Code neste PC, com cópia de segurança. A cada resposta, o próprio Claude Code passa ao OwnPad informações da sessão; guardamos só os números da tabela acima e descartamos o resto. O OwnPad não lê suas conversas nem a senha ou a chave da sua conta, e não se conecta aos servidores do Claude. Para desligar: Configurações › Widgets › Consumo do Claude. Faça isso antes de desinstalar, para tirar a linha.</p>
 
     <h2>4. Permissões do Android</h2>
     <table>
