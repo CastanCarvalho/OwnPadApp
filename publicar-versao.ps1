@@ -26,12 +26,20 @@ Copy-Item $exe.FullName (Join-Path $tmp "OwnPad-Setup-x64.exe") -Force
 Copy-Item (Join-Path $apkDir "app-release.apk") (Join-Path $tmp "OwnPad.apk") -Force
 
 $tag    = "pc-$verPc-android-$verApp"
+
+# latest.json: o que o app do PC lê para saber que há versão nova
+$setup  = Join-Path $tmp "OwnPad-Setup-x64.exe"
+$env:OWNPAD_NOTAS = $Notas
+& node (Join-Path $fonte "tools\atualizacao\gerar.mjs") --exe $setup --versao $verPc `
+  --url "https://github.com/$repo/releases/download/$tag/OwnPad-Setup-x64.exe" --saida $tmp
+if ($LASTEXITCODE) { throw "latest.json nao foi gerado" }
+
 $titulo = "PC $verPc - Android $verApp"
 $corpo  = "PC: $verPc`nAndroid: $verApp`n`n$Notas"
 
 Write-Host "Publicando $titulo (tag $tag)"
 $ghArgs = @("release", "create", $tag,
-  (Join-Path $tmp "OwnPad-Setup-x64.exe"), (Join-Path $tmp "OwnPad.apk"),
+  (Join-Path $tmp "OwnPad-Setup-x64.exe"), (Join-Path $tmp "OwnPad.apk"), (Join-Path $tmp "latest.json"),
   "-R", $repo, "--title", $titulo, "--notes", $corpo, "--latest")
 if ($Rascunho) { $ghArgs += "--draft" }
 & gh @ghArgs
