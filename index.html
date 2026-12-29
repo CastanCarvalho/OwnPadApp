@@ -7,7 +7,8 @@
   <meta name="description" content="OwnPad transforma um celular Android num deck de controle para o PC com Windows, no estilo Stream Deck: atalhos, teclas, volume por app e OBS, com baixa latência e sem custo de FPS. Grátis.">
   <meta property="og:title" content="OwnPad">
   <meta property="og:description" content="Seu celular Android vira um deck de controle para o PC. Atalhos, volume por app e OBS, com baixa latência.">
-  <meta property="og:image" content="assets/icon.png">
+  <meta property="og:image" content="https://ownpad.rcadev.com.br/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0b0f">
   <link rel="alternate" hreflang="pt-BR" href="https://ownpad.rcadev.com.br/">
   <link rel="alternate" hreflang="en-US" href="https://ownpad.rcadev.com.br/en/">
@@ -39,65 +40,151 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap intro">
+      <h1>Seu celular vira um deck de controle para o PC.</h1>
       <div>
-        <div class="eyebrow">Para gamers, streamers e devs</div>
-        <h1>Seu celular vira um deck de controle para o PC.</h1>
-        <p class="lead">O OwnPad mostra botões e sliders no seu Android antigo (ou novo) e um app leve no Windows executa as ações: atalhos, teclas, programas, volume de cada app e o OBS Studio. Sem conta, sem nuvem, tudo na sua rede.</p>
+        <p class="lead">Atalhos, volume de cada app, OBS e o que mais você usa, a um toque. O jogo continua em tela cheia, e aquele Android na gaveta ganha um trabalho.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#baixar">Baixar grátis</a>
           <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
         </div>
-        <p class="note">Windows 10 ou 11 · Android 6 ou mais novo · mesma rede Wi‑Fi</p>
-      </div>
-      <div class="phone" aria-label="Exemplo de deck: toque nos botões">
-        <div class="key on"><div><span class="ic" data-ic="obs"></span>Cena: Jogo</div></div>
-        <div class="key"><div><span class="ic" data-ic="discord"></span>Discord</div></div>
-        <div class="key red"><div><span class="ic" data-ic="record"></span>Gravando</div></div>
-        <div class="key"><div><span class="ic" data-ic="mic-off"></span>Mudo</div></div>
-        <div class="key slider"><span>Discord</span></div>
-        <div class="key"><div><span class="ic" data-ic="spotify"></span>Música</div></div>
-        <div class="key"><div><span class="ic" data-ic="screenshot"></span>Print</div></div>
-        <div class="key on"><div><span class="ic" data-ic="live"></span>Ao vivo</div></div>
-        <div class="key"><div><span class="ic" data-ic="keyboard"></span>Ctrl+Shift+M</div></div>
-        <div class="key"><div><span class="ic" data-ic="chrome"></span>Navegador</div></div>
-        <div class="key"><div><span class="ic" data-ic="steam"></span>Steam</div></div>
-        <div class="key"><div><span class="ic" data-ic="vscode"></span>Código</div></div>
-        <div class="key"><div><span class="ic" data-ic="folder"></span>Projetos</div></div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="como-funciona">
-    <div class="wrap">
-      <h2>Como funciona</h2>
-      <p class="sub">O celular só desenha os botões e envia os toques. Toda a lógica roda no app do PC, que fica quietinho na bandeja do Windows.</p>
-      <ol class="steps">
-        <li><span class="ic" data-ic="desktop"></span><h3>Instale no PC</h3><p>Rode o instalador do Windows. O OwnPad fica no ícone da bandeja, perto do relógio, e pode iniciar junto com o Windows.</p></li>
-        <li><span class="ic" data-ic="x:device-mobile"></span><h3>Instale no celular</h3><p>Instale o app no Android. Funciona até em aparelhos antigos, com Android 6.</p></li>
-        <li><span class="ic" data-ic="x:qrcode"></span><h3>Pareie pelo QR code</h3><p>No PC, abra "Parear celular" e leia o QR com o app. O PC pergunta "Permitir este celular?" e só conecta se você confirmar.</p></li>
-        <li><span class="ic" data-ic="wand"></span><h3>Monte seus botões</h3><p>No editor de perfis do PC, arraste botões, escolha ícones, imagens e ações. As mudanças aparecem no celular na hora.</p></li>
-      </ol>
-      <div class="flow">
-        <div class="node"><span class="ic" data-ic="x:device-mobile"></span><div>Celular<small>mostra botões e envia toques</small></div></div>
-        <div class="arrow"><span class="ic" data-ic="wifi"></span>Wi‑Fi local<small>criptografado</small></div>
-        <div class="node"><span class="ic" data-ic="desktop"></span><div>PC com Windows<small>perfis, ações, áudio, OBS</small></div></div>
+    <div class="wrap demo">
+      <div class="stage">
+        <div class="tabs" role="tablist" aria-label="Escolha um deck de exemplo">
+          <button type="button" role="tab" id="tab-jogos" aria-controls="deck-jogos" aria-selected="true">Jogos</button>
+          <button type="button" role="tab" id="tab-live" aria-controls="deck-live" aria-selected="false" tabindex="-1">Stream</button>
+          <button type="button" role="tab" id="tab-trabalho" aria-controls="deck-trabalho" aria-selected="false" tabindex="-1">Trabalho</button>
+        </div>
+        <div class="phone">
+          <div class="bar" aria-hidden="true"><i></i>MEU-PC</div>
+          <div class="deck" id="deck-jogos" role="tabpanel" aria-labelledby="tab-jogos" style="--c:6;--r:3">
+            <button class="key" type="button" data-k="F13" data-fx="Liga ou desliga seu microfone no Discord, sem sair do jogo." style="grid-area:1/1/span 1/span 1;--k:#3c45a5"><span class="ic" data-ic="mic-off" data-cor="#ffffff"></span><span>Mudo Discord</span></button>
+            <button class="key" type="button" data-k="F14" data-fx="Para de ouvir a chamada do Discord." style="grid-area:1/2/span 1/span 1;--k:#3c45a5"><span class="ic" data-ic="headphones-off" data-cor="#ffffff"></span><span>Ensurdecer</span></button>
+            <button class="key" type="button" data-k="F15" data-fx="A tecla fica apertada enquanto o dedo estiver no botão." style="grid-area:1/3/span 1/span 1;--k:#3c45a5"><span class="ic" data-ic="megaphone" data-cor="#ffd166"></span><span>Segure p/ falar</span></button>
+            <button class="key" type="button" data-fx="Silencia só o Discord no mixer do Windows." style="grid-area:1/4/span 1/span 1;--k:#3c45a5"><span class="ic" data-ic="volume-off" data-cor="#ffffff"></span><span>Calar Discord</span></button>
+            <button class="key" type="button" data-k="Win+Alt+PrtSc" data-fx="Salva uma captura do jogo." style="grid-area:2/1/span 1/span 1"><span class="ic" data-ic="camera" data-cor="#7fd1ff"></span><span>Print</span></button>
+            <button class="key" type="button" data-k="Win+Alt+G" data-fx="Guarda os últimos segundos da partida." style="grid-area:2/2/span 1/span 1"><span class="ic" data-ic="clip" data-cor="#c9bcff"></span><span>Salvar clipe</span></button>
+            <button class="key" type="button" data-k="Win+Alt+R" data-fx="Começa ou para a gravação do jogo." style="grid-area:2/3/span 1/span 1"><span class="ic" data-ic="record" data-cor="#ff5c5c"></span><span>Gravar</span></button>
+            <button class="key" type="button" data-k="Alt+Tab" data-fx="Troca de janela." style="grid-area:2/4/span 1/span 1"><span class="ic" data-ic="switch"></span><span>Alt+Tab</span></button>
+            <button class="key" type="button" data-fx="Corta o microfone no Windows inteiro, em todos os apps." style="grid-area:3/1/span 1/span 1;--k:#5a2d2d"><span class="ic" data-ic="mic" data-cor="#ff8f8f"></span><span>Mudo mic</span></button>
+            <button class="key folder" type="button" data-fx="Abre a tela Discord no celular. No PC, nada muda." style="grid-area:3/2/span 1/span 1;--k:#4b3a9e"><span class="ic" data-ic="discord" data-cor="#aeb6ff"></span><span>Discord</span></button>
+            <button class="key folder" type="button" data-fx="Abre a tela com os seus jogos." style="grid-area:3/3/span 1/span 1;--k:#4b3a9e"><span class="ic" data-ic="gamepad" data-cor="#c9bcff"></span><span>Jogos</span></button>
+            <button class="key folder" type="button" data-fx="Abre os controles de música." style="grid-area:3/4/span 1/span 1;--k:#4b3a9e"><span class="ic" data-ic="music" data-cor="#c9bcff"></span><span>Música</span></button>
+            <div class="key slide" role="slider" tabindex="0" aria-label="Discord" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" data-fx="Volume do Discord" style="grid-area:1/5/span 3/span 1;--v:70%"><i></i><span class="ic" data-ic="discord" data-cor="#98a2ff"></span><b>70%</b><span>Discord</span></div>
+            <div class="key slide" role="slider" tabindex="0" aria-label="Geral" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" data-fx="Volume do PC" style="grid-area:1/6/span 3/span 1;--v:45%"><i></i><span class="ic" data-ic="volume"></span><b>45%</b><span>Geral</span></div>
+          </div>
+          <div class="deck" id="deck-live" role="tabpanel" aria-labelledby="tab-live" style="--c:5;--r:3" hidden>
+            <button class="key" type="button" data-one aria-pressed="true" data-fx="OBS: troca para a cena Jogo. O botão da cena no ar fica aceso." style="grid-area:1/1/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="gamepad" data-cor="#7fd1ff"></span><span>Jogo</span></button>
+            <button class="key" type="button" data-one aria-pressed="false" data-fx="OBS: troca para a cena Câmera." style="grid-area:1/2/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="camera" data-cor="#7fd1ff"></span><span>Câmera</span></button>
+            <button class="key" type="button" data-one aria-pressed="false" data-fx="OBS: troca para a cena Pausa." style="grid-area:1/3/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="coffee" data-cor="#7fd1ff"></span><span>Pausa</span></button>
+            <button class="key" type="button" data-toggle aria-pressed="false" data-fx="OBS: começa ou encerra a transmissão." style="grid-area:2/1/span 1/span 1;--k:#5a2d2d"><span class="ic" data-ic="live" data-cor="#ff5c5c"></span><span>Ao vivo</span></button>
+            <button class="key" type="button" data-toggle aria-pressed="false" data-fx="OBS: começa ou para a gravação." style="grid-area:2/2/span 1/span 1;--k:#5a2d2d"><span class="ic" data-ic="record" data-cor="#ff5c5c"></span><span>Gravar</span></button>
+            <button class="key" type="button" data-toggle aria-pressed="false" data-fx="OBS: silencia a fonte do microfone." style="grid-area:2/3/span 1/span 1"><span class="ic" data-ic="mic"></span><span>Mic (OBS)</span></button>
+            <button class="key" type="button" data-toggle aria-pressed="false" data-fx="Silencia só o Discord no mixer do Windows." style="grid-area:3/1/span 1/span 1"><span class="ic" data-ic="discord" data-cor="#98a2ff"></span><span>Discord</span></button>
+            <button class="key" type="button" data-fx="Uma sequência: vai para a cena Pausa e corta o microfone." style="grid-area:3/2/span 1/span 2;--k:#5b4320"><span class="ic" data-ic="pause" data-cor="#ffd166"></span><span>Intervalo</span></button>
+            <div class="key slide" role="slider" tabindex="0" aria-label="Desktop" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" data-fx="Áudio do desktop no OBS" style="grid-area:1/4/span 3/span 1;--v:60%"><i></i><span class="ic" data-ic="volume"></span><b>60%</b><span>Desktop</span></div>
+            <div class="key slide" role="slider" tabindex="0" aria-label="Spotify" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" data-fx="Volume do Spotify" style="grid-area:1/5/span 3/span 1;--v:30%"><i></i><span class="ic" data-ic="spotify" data-cor="#4be07f"></span><b>30%</b><span>Spotify</span></div>
+          </div>
+          <div class="deck" id="deck-trabalho" role="tabpanel" aria-labelledby="tab-trabalho" style="--c:6;--r:3" hidden>
+            <button class="key" type="button" data-fx="Abre o Firefox ou traz a janela dele para a frente." style="grid-area:1/1/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="firefox" data-cor="#ff9a3d"></span><span>Firefox</span></button>
+            <button class="key" type="button" data-fx="Abre o VS Code ou traz a janela dele para a frente." style="grid-area:1/2/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="vscode" data-cor="#4db2ff"></span><span>VS Code</span></button>
+            <button class="key" type="button" data-fx="Abre o Terminal do Windows." style="grid-area:1/3/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="terminal" data-cor="#7ee2a8"></span><span>Terminal</span></button>
+            <button class="key" type="button" data-fx="Abre o app do Claude." style="grid-area:1/4/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="claude" data-cor="#ee9169"></span><span>Claude</span></button>
+            <button class="key" type="button" data-fx="Abre o WhatsApp." style="grid-area:1/5/span 1/span 1;--k:#1e3a5f"><span class="ic" data-ic="whatsapp" data-cor="#4be07f"></span><span>WhatsApp</span></button>
+            <button class="key" type="button" data-k="Ctrl+C" data-fx="Copia a seleção." style="grid-area:2/1/span 1/span 1"><span class="ic" data-ic="copy" data-cor="#7fd1ff"></span><span>Copiar</span></button>
+            <button class="key" type="button" data-k="Ctrl+V" data-fx="Cola." style="grid-area:2/2/span 1/span 1"><span class="ic" data-ic="paste" data-cor="#7fd1ff"></span><span>Colar</span></button>
+            <button class="key" type="button" data-k="Win+V" data-fx="Mostra tudo o que você copiou." style="grid-area:2/3/span 1/span 1"><span class="ic" data-ic="clipboard-list" data-cor="#7fd1ff"></span><span>Copiados</span></button>
+            <button class="key" type="button" data-k="Ctrl+Z" data-fx="Desfaz." style="grid-area:2/4/span 1/span 1"><span class="ic" data-ic="undo" data-cor="#ffd166"></span><span>Desfazer</span></button>
+            <button class="key" type="button" data-k="Ctrl+S" data-fx="Salva o arquivo." style="grid-area:2/5/span 1/span 1"><span class="ic" data-ic="save" data-cor="#7ee2a8"></span><span>Salvar</span></button>
+            <button class="key" type="button" data-k="Win+Shift+S" data-fx="Recorta um pedaço da tela." style="grid-area:3/1/span 1/span 1"><span class="ic" data-ic="screenshot" data-cor="#c9bcff"></span><span>Capturar</span></button>
+            <button class="key" type="button" data-k="Win+H" data-fx="Você fala, o Windows escreve." style="grid-area:3/2/span 1/span 1"><span class="ic" data-ic="mic-line" data-cor="#c9bcff"></span><span>Ditar texto</span></button>
+            <button class="key" type="button" data-k="Win+S" data-fx="Abre a busca do Windows." style="grid-area:3/3/span 1/span 1"><span class="ic" data-ic="search"></span><span>Buscar</span></button>
+            <button class="key" type="button" data-k="Win+D" data-fx="Mostra a área de trabalho." style="grid-area:3/4/span 1/span 1"><span class="ic" data-ic="desktop"></span><span>Mostrar área</span></button>
+            <button class="key" type="button" data-fx="Bloqueia o Windows." style="grid-area:3/5/span 1/span 1"><span class="ic" data-ic="lock" data-cor="#ffd166"></span><span>Bloquear PC</span></button>
+            <div class="key slide" role="slider" tabindex="0" aria-label="Volume" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" data-fx="Volume do PC" style="grid-area:1/6/span 3/span 1;--v:45%"><i></i><span class="ic" data-ic="volume"></span><b>45%</b><span>Volume</span></div>
+          </div>
+        </div>
       </div>
+      <div class="pc">
+        <h2>No seu PC</h2>
+        <div id="fx" aria-live="polite">
+          <div class="caps"></div>
+          <strong>Toque em um botão</strong>
+          <p>Este deck é de verdade no visual e nas ações: aqui você vê o que cada botão faria no Windows.</p>
+        </div>
+      </div>
+      <p class="note">Windows 10 ou 11 · Android 6 ou mais novo · mesma rede Wi‑Fi</p>
     </div>
   </section>
 
   <section class="block" id="recursos">
     <div class="wrap">
-      <h2>Recursos</h2>
-      <p class="sub">Feito para ser rápido: latência medida de 18 ms no Wi‑Fi e nenhum custo de FPS nos seus jogos.</p>
-      <div class="grid">
-        <div class="card"><span class="ic" data-ic="keyboard"></span><h3>Teclas e atalhos</h3><p>Botões que seguram teclas de verdade (bom para jogos) ou disparam atalhos, textos, sequências, programas, URLs e controles de mídia.</p></div>
-        <div class="card"><span class="ic" data-ic="equalizer"></span><h3>Volume por app</h3><p>Sliders para o volume do sistema, do microfone e de cada app (Discord, Spotify, o jogo), sincronizados nos dois sentidos.</p></div>
-        <div class="card"><span class="ic" data-ic="obs"></span><h3>OBS Studio</h3><p>Troque de cena, grave, transmita, silencie fontes e ajuste volumes, com o estado ao vivo nos botões. Basta ligar o WebSocket do OBS.</p></div>
-        <div class="card"><span class="ic" data-ic="layout"></span><h3>Perfis, páginas e pastas</h3><p>Um perfil para cada uso, com troca automática conforme o app em foco no PC.</p></div>
-        <div class="card"><span class="ic" data-ic="sparkles"></span><h3>Ícones, imagens e GIFs</h3><p>Quase 300 ícones de programas, jogos e funções, que se mexem ao toque, além das suas próprias imagens e GIFs.</p></div>
-        <div class="card"><span class="ic" data-ic="lock"></span><h3>Privado e seguro</h3><p>Pareamento por QR com confirmação no PC e conexão criptografada (TLS). Nada sai da sua rede: sem conta, sem anúncios, sem rastreamento.</p></div>
-      </div>
+      <div class="head"><h2>Monte no PC, arrastando</h2><p>Escolha a ação à esquerda, solte na grade e mude o tamanho pelos cantos. Ao salvar, o celular atualiza na hora.</p></div>
+      <div class="win editor"><img src="assets/img/editor.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Editor do OwnPad no PC: lista de ações, a grade do deck e as propriedades do botão escolhido"></div>
+    </div>
+    <div class="wrap duo">
+      <div><h2>Quase 300 ícones que se mexem ao toque</h2><p>Programas, jogos, sites e funções, com a cor que você quiser. Também dá para usar suas imagens e GIFs, ou puxar o ícone do programa e a capa do jogo que já estão no PC.</p></div>
+      <div class="win crop"><img src="assets/img/icones.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Janela Escolher ícone, com a busca, os ícones por categoria e a prévia do botão"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>O que um botão pode fazer</h2>
+      <ul class="can">
+        <li><span class="ic" data-ic="keyboard"></span><h3>Atalhos e teclas</h3><p>Um toque ou tecla presa de verdade, boa para jogos.</p></li>
+        <li><span class="ic" data-ic="equalizer"></span><h3>Volume e mudo por app</h3><p>Discord, Spotify, o jogo ou o microfone, nos dois sentidos.</p></li>
+        <li><span class="ic" data-ic="obs"></span><h3>OBS Studio</h3><p>Cenas, gravação, transmissão e fontes, com o estado no botão. Basta ligar o WebSocket do OBS.</p></li>
+        <li><span class="ic" data-ic="apps"></span><h3>Abrir programas e sites</h3><p>Se já estiver aberto, traz a janela para a frente.</p></li>
+        <li><span class="ic" data-ic="wand"></span><h3>Sequências</h3><p>Várias ações em um toque, com pausas entre elas.</p></li>
+        <li><span class="ic" data-ic="folder"></span><h3>Telas e pastas</h3><p>Quantas telas quiser, com botões fixos em todas.</p></li>
+        <li><span class="ic" data-ic="file"></span><h3>Digitar textos</h3><p>Respostas prontas, com acentos.</p></li>
+        <li><span class="ic" data-ic="play"></span><h3>Controlar a música</h3><p>Tocar, pausar, pular e voltar.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block violet">
+    <div class="wrap duo wide">
+      <div class="frame"><img src="assets/img/celular-widgets.webp" width="1600" height="720" loading="lazy" decoding="async" alt="Celular mostrando os widgets de CPU, RAM, GPU e temperatura da GPU"></div>
+      <div><h2>CPU, RAM e placa de vídeo sem sair do jogo</h2><p>Os widgets medem uma vez por segundo, só enquanto aparecem na tela. Quem usa o Claude Code também acompanha os limites de 5 horas e da semana.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap duo wide flip">
+      <div class="frame"><img src="assets/img/celular-trabalho.webp" width="1600" height="720" loading="lazy" decoding="async" alt="Celular com o perfil Produtividade: Firefox, VS Code, Terminal, atalhos e volume"></div>
+      <div><h2>O deck certo aparece sozinho</h2><p>Crie um perfil para cada uso e ligue aos programas dele. Abriu o jogo, o celular mostra o deck do jogo; voltou ao trabalho, ele acompanha.</p></div>
+    </div>
+    <div class="wrap duo">
+      <div class="win"><img src="assets/img/pad.webp" width="1200" height="695" loading="lazy" decoding="async" alt="Janela do Pad no PC com o deck de Jogos"></div>
+      <div><h2>Sem o celular por perto? Abra o Pad</h2><p>O mesmo deck numa janela pequena do PC, sempre por cima. Ela não rouba o foco, então o atalho vai para o programa que você está usando.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Leve por construção</h2>
+      <dl class="spec">
+        <div><dt>18 ms</dt><dd>95% das mensagens vão e voltam pelo Wi‑Fi em até 18 ms, medido em um Galaxy J7 de 2015.</dd></div>
+        <div><dt>Só reage</dt><dd>O app do PC espera os eventos do Windows em vez de ficar consultando. Seu FPS não paga por isso.</dd></div>
+        <div><dt>Android 6</dt><dd>Roda em celular de 2015. Não precisa comprar aparelho nenhum.</dd></div>
+        <div><dt>Sem conta</dt><dd>Conexão criptografada, direto entre o celular e o PC. Sem nuvem, sem anúncios, sem rastreamento.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <h2>Pronto em quatro passos</h2>
+      <ol class="steps">
+        <li><span class="ic" data-ic="desktop"></span><h3>Instale no PC</h3><p>O OwnPad fica no ícone da bandeja, perto do relógio.</p></li>
+        <li><span class="ic" data-ic="x:device-mobile"></span><h3>Instale no celular</h3><p>Baixe o APK e abra. Funciona até em aparelho antigo.</p></li>
+        <li><span class="ic" data-ic="x:qrcode"></span><h3>Leia o QR code</h3><p>O PC pergunta se você permite o celular. Sem o seu sim, nada conecta.</p></li>
+        <li><span class="ic" data-ic="wand"></span><h3>Monte seu deck</h3><p>Comece por um dos perfis prontos e mude o que quiser.</p></li>
+      </ol>
     </div>
   </section>
 
