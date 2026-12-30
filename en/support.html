@@ -40,14 +40,25 @@
     <h2>Getting started</h2>
     <ol>
       <li><a href="./#download">Download and install</a> OwnPad on your PC and on your phone.</li>
-      <li>On the PC, click the OwnPad icon in the system tray and open <strong>Parear celular</strong> (Pair phone).</li>
+      <li>On the PC, click the OwnPad icon in the system tray and open <strong>Conectar app Android</strong> (Connect Android app; up to PC 0.0.34, "Parear celular").</li>
       <li>On the phone, open OwnPad and scan the QR code (or scan it with the system camera).</li>
       <li>On the PC, answer <strong>Permitir</strong> (Allow) in the "Permitir este celular?" (Allow this phone?) window.</li>
       <li>Build your buttons under <strong>Editor</strong> in the PC app and save.</li>
     </ol>
     <p class="updated">The app is currently in Brazilian Portuguese; menu names are shown in Portuguese with the English meaning in parentheses.</p>
 
+    <h2 id="browser">Using it in the browser, without installing the app</h2>
+    <p>From PC 0.0.43. On Android, the app is the recommended way: the connection is better protected and the screen stays on by itself. We haven't tested it on an iPhone yet.</p>
+    <ol>
+      <li>On the PC, open OwnPad, go to <strong>Pad</strong> and turn on <strong>No navegador do celular</strong> (In the phone's browser).</li>
+      <li>With the phone on the same network, scan the QR code with the camera and open the link.</li>
+      <li>On the PC, answer <strong>Permitir</strong> (Allow). Next time, the same phone gets in directly.</li>
+      <li>On the phone, tap <strong>Toque para começar</strong> (Tap to start): the deck goes full screen, if the browser allows it, and the screen stays on.</li>
+    </ol>
+    <p>Use it only on networks you trust. To take access away, remove the browser under Início (Home) › Celulares (Phones), or turn the option off.</p>
+
     <h2>Common problems</h2>
+    <details><summary>The browser shows "Acesso bloqueado por segurança" (Access blocked for security)</summary><p>That browser's authorization was used in two places, and someone may have copied it. Scan the QR code again under Pad › No navegador do celular and answer Permitir (Allow). If you don't recognize the device, remove it under Início (Home) › Celulares (Phones).</p></details>
     <details><summary>The phone can't find the PC</summary>
       <ul>
         <li>Both must be on the same Wi‑Fi network. Guest networks and some routers with "client isolation" block the connection.</li>
@@ -55,7 +66,7 @@
         <li>On Android 17 or newer, allow local network access when the app asks (or under Settings › Apps › OwnPad › Permissions).</li>
       </ul>
     </details>
-    <details><summary>The QR code expired</summary><p>Each QR code is valid for 5 minutes and can be used only once. Leave "Pair phone" and open it again to get a new one.</p></details>
+    <details><summary>The QR code expired</summary><p>Each QR code is valid for 5 minutes and can be used only once. Leave "Conectar app Android" and open it again to get a new one. The code for the deck in the browser renews itself.</p></details>
     <details><summary>Windows says "Windows protected your PC"</summary><p>The installer doesn't have a paid code-signing certificate yet. Click <em>More info</em> › <em>Run anyway</em>. Always download from this site or from the GitHub releases page.</p></details>
     <details><summary>Android won't let me install the APK</summary><p>When you open the file, Android asks you to allow "install unknown apps" for your browser or file manager. You can allow it just for this installation.</p></details>
     <details><summary>OBS buttons don't work</summary><p>In OBS Studio, open Tools › WebSocket Server Settings and enable the server. OwnPad connects to OBS on the same PC automatically.</p></details>

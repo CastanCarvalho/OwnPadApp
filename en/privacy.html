@@ -33,10 +33,11 @@
     <h1>Privacy policy</h1>
     <p class="updated">Last updated: December 29, 2026</p>
 
-    <p>This policy applies to the <strong>OwnPad</strong> app for Android (package <code>app.ownpad</code>) and the <strong>OwnPad</strong> app for Windows. In short: <strong>the OwnPad app does not collect, sell or share any of your data.</strong> There is no account, no server of our own, no ads, no usage analytics and no crash reports sent over the internet. Everything the app stores stays on your own devices. The app's only internet access is the check for new versions on Windows (section 6), which you can turn off. We only receive data from you if you choose to contact support (section 7).</p>
+    <p>This policy applies to the <strong>OwnPad</strong> app for Android (package <code>app.ownpad</code>) and the <strong>OwnPad</strong> app for Windows, including the deck opened in the phone's browser. In short: <strong>the OwnPad app does not collect, sell or share any of your data.</strong> There is no account, no server of our own, no ads, no usage analytics and no crash reports sent over the internet. Everything the app stores stays on your own devices. The app's only internet access is the check for new versions on Windows (section 6), which you can turn off. We only receive data from you if you choose to contact support (section 7).</p>
 
     <h2>1. How OwnPad works</h2>
     <p>The phone app shows buttons and sliders and sends your taps to the PC app, which runs the actions. The two talk <strong>only over your local network</strong> (the same Wi‑Fi), through an encrypted (TLS) connection that is only accepted between devices you have paired and confirmed on the PC. No taps, profiles or deck data go through servers belonging to OwnPad or to third parties.</p>
+    <p id="browser"><strong>Deck in the browser (optional, off by default):</strong> if you turn this option on in the PC app, the deck also opens in the phone's browser, without installing the app. The PC itself serves the page over your local network; it loads nothing from the internet. Taps and deck content are encrypted with a key that comes from the QR code, and each new browser must be confirmed on the PC. The page itself is opened over HTTP, without the protection of an HTTPS website: someone able to alter the traffic on your network could replace it and control the deck. For that reason, use it only on networks you trust. The Android app does not have this limitation.</p>
 
     <h2>2. Data stored on the phone</h2>
     <p>Kept in the app's private storage, which other apps cannot read, and deleted when you uninstall the app. The app opts out of Android's automatic cloud backup, so this data is not included in backups either.</p>
@@ -46,15 +47,16 @@
       <tr><td>Button images and icons received from your PC</td><td>Showing the buttons without downloading them again on every connection</td></tr>
       <tr><td>Display preferences (such as rotation and animations)</td><td>Remembering your choices</td></tr>
     </table>
+    <p><strong>If you use the deck in the browser</strong>, the browser's storage keeps, only for your PC's address: the PC name, random identifiers, an access credential (part of it changes on every connection) and the screen position. They are used to reconnect without confirming again. Button images are not saved. Browser extensions with access to the page could read this data. It is deleted when you clear the browser data for that address. The page uses no cookies and does not count visits.</p>
 
     <h2>3. Data stored on the PC</h2>
     <p>Kept in your Windows user's <code>%APPDATA%\OwnPad</code> folder and never sent anywhere.</p>
     <table>
       <tr><th>Data</th><th>Purpose</th></tr>
       <tr><td>The PC's certificate and key (the key is protected by Windows)</td><td>Encrypting the connection with your phones</td></tr>
-      <tr><td>Paired phones: device name, when it was last seen and only a <em>hash</em> of its access secret</td><td>Recognizing the phones you allowed</td></tr>
+      <tr><td>Paired phones and authorized browsers: device name (for a browser, something like "Chrome no Android"), when it was last seen and only a <em>hash</em> of its access secret</td><td>Recognizing the ones you allowed and blocking a browser access that has been copied</td></tr>
       <tr><td>Profiles, buttons, icons and images you create</td><td>Running the deck</td></tr>
-      <tr><td>Window preferences (theme, color, start with Windows)</td><td>Remembering your choices</td></tr>
+      <tr><td>Preferences (theme, color, start with Windows, deck in the browser turned on)</td><td>Remembering your choices</td></tr>
       <tr><td>Claude usage, only if you turn this option on: percentage used of the 5-hour and weekly limits, how it changed and when each limit resets</td><td>Showing these numbers in the widgets</td></tr>
       <tr><td>Daily operation logs, which may include device names and local network addresses</td><td>Helping solve problems; they stay on the PC and are only seen by someone if you send them yourself</td></tr>
     </table>
@@ -73,6 +75,7 @@
 
     <h2>5. On your local network</h2>
     <p>So the phone can find the PC, the PC app announces the PC's name and OwnPad's port on the local network (via mDNS). This announcement only reaches devices on the same network. The connection itself is only accepted from phones you paired and confirmed.</p>
+    <p>With the deck in the browser turned on, the PC also answers on the local network at the address shown in the QR code. Anyone opening that address sees only an empty page, without your deck, until you allow it. When you turn the option off, the address stops answering.</p>
 
     <h2>6. Sharing with third parties</h2>
     <p>The app does not share any of your data. OwnPad does not use any advertising, analytics, tracking or crash reporting libraries. If you create a button that opens a website or a program, that website or program handles data from then on, under its own policy.</p>
@@ -89,8 +92,8 @@
 
     <h2 id="delete">8. How to delete your data</h2>
     <ul>
-      <li><strong>Remove a phone:</strong> in the PC app, go to Home › paired phones › ⋯ › Remove. It loses access immediately.</li>
-      <li><strong>On the phone:</strong> uninstall the app or clear its data in Android settings.</li>
+      <li><strong>Remove a phone or browser:</strong> in the PC app, go to Início (Home) › Celulares (Phones) › ⋯ › Remover (Remove). It loses access immediately.</li>
+      <li><strong>On the phone:</strong> uninstall the app or clear its data in Android settings. In the browser, clear the data for the PC's address.</li>
       <li><strong>On the PC:</strong> uninstall OwnPad and delete the <code>%APPDATA%\OwnPad</code> folder.</li>
     </ul>
     <p>App data is not kept by us. To delete a support request, see <a href="#support">section 7</a>.</p>
