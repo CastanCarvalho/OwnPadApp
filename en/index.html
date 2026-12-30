@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OwnPad: turn your phone into a control deck for your PC</title>
-  <meta name="description" content="OwnPad turns an Android phone into a Stream Deck-style control deck for your Windows PC: shortcuts, keys, per-app volume and OBS, with low latency and zero FPS cost. Free.">
+  <meta name="description" content="OwnPad turns your phone into a Stream Deck-style control deck for your Windows PC: shortcuts, per-app volume and OBS. Use the Android app or open it in the browser, with nothing to install on the phone. Free.">
   <meta property="og:title" content="OwnPad">
-  <meta property="og:description" content="Your Android phone becomes a control deck for your PC. Shortcuts, per-app volume and OBS, with low latency.">
+  <meta property="og:description" content="Your phone becomes a control deck for your PC: shortcuts, per-app volume and OBS. In the Android app or right in the browser.">
   <meta property="og:image" content="https://ownpad.rcadev.com.br/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0b0f">
@@ -23,6 +23,7 @@
     <a class="brand" href="./"><img src="../assets/icon.png" alt="">OwnPad</a>
     <nav>
       <a class="opt" href="#how-it-works">How it works</a>
+      <a class="opt" href="#browser">In the browser</a>
       <a class="opt" href="#features">Features</a>
       <a href="#download">Download</a>
       <a class="opt" href="support.html">Support</a>
@@ -39,7 +40,7 @@
     <div class="wrap intro">
       <h1>Your phone becomes a control deck for your PC.</h1>
       <div>
-        <p class="lead">Shortcuts, per-app volume, OBS and whatever else you use, one tap away. Your game stays full screen, and that Android in the drawer gets a job.</p>
+        <p class="lead">Shortcuts, per-app volume, OBS and whatever else you use, one tap away. Your game stays full screen. Use the Android app or open the deck in the browser, with nothing to install on the phone.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#download">Download for free</a>
           <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
@@ -111,7 +112,24 @@
           <p>This deck has the real look and the real actions: here you see what each button would do in Windows.</p>
         </div>
       </div>
-      <p class="note">Windows 10 or 11 · Android 6 or newer · same Wi‑Fi network</p>
+      <p class="note">PC: Windows 10 or 11 · Phone: app for Android 6 or newer, or the browser · Both on the same network</p>
+    </div>
+  </section>
+
+  <section class="block violet" id="browser">
+    <div class="wrap">
+      <div class="head"><h2>The same deck, with or without a phone app</h2><p>Install the Android app or open it right in the browser. The buttons, images and GIFs are the same.</p></div>
+      <div class="versus">
+        <figure>
+          <div class="frame"><img src="../assets/img/celular-jogos.webp" width="1600" height="720" loading="lazy" decoding="async" alt="Gaming deck in the Android app"></div>
+          <figcaption><h3><span class="ic" data-ic="x:brand-android" data-cor="#ffffff"></span>Android app</h3><p>For keeping it always at hand: the screen stays on, it reconnects by itself and has the better protected connection.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="tab" aria-hidden="true"><span class="ic" data-ic="x:world" data-cor="#c3c5d3"></span>OwnPad</div><img src="../assets/img/navegador.webp" width="1600" height="644" loading="lazy" decoding="async" alt="The same gaming deck open in the phone's browser"></div>
+          <figcaption><h3><span class="ic" data-ic="x:world" data-cor="#ffffff"></span>Browser</h3><p>Nothing to install on the phone: scan the QR code, confirm on the PC and the deck opens. It works even without internet.</p></figcaption>
+        </figure>
+      </div>
+      <a class="btn btn-light" href="support.html#browser">How to open it in the browser</a>
     </div>
   </section>
 
@@ -142,7 +160,7 @@
     </div>
   </section>
 
-  <section class="block violet">
+  <section class="block">
     <div class="wrap duo wide">
       <div class="frame"><img src="../assets/img/celular-widgets.webp" width="1600" height="720" loading="lazy" decoding="async" alt="Phone showing the CPU, RAM, GPU and GPU temperature widgets"></div>
       <div><h2>CPU, RAM and GPU without leaving the game</h2><p>Widgets measure once per second, only while they are on screen. If you use Claude Code, you can also follow your 5-hour and weekly limits.</p></div>
@@ -177,7 +195,7 @@
       <h2>Ready in four steps</h2>
       <ol class="steps">
         <li><span class="ic" data-ic="desktop"></span><h3>Install on your PC</h3><p>OwnPad lives in the system tray, next to the clock.</p></li>
-        <li><span class="ic" data-ic="x:device-mobile"></span><h3>Install on your phone</h3><p>Download the APK and open it. Old devices work too.</p></li>
+        <li><span class="ic" data-ic="x:device-mobile"></span><h3>Pick your way on the phone</h3><p>Install the Android app, which runs even on old devices, or just use the browser.</p></li>
         <li><span class="ic" data-ic="x:qrcode"></span><h3>Scan the QR code</h3><p>The PC asks if you allow the phone. Without your yes, nothing connects.</p></li>
         <li><span class="ic" data-ic="wand"></span><h3>Build your deck</h3><p>Start from a ready-made profile and change anything.</p></li>
       </ol>
@@ -187,7 +205,7 @@
   <section class="block" id="download">
     <div class="wrap">
       <h2>Download</h2>
-      <p class="sub">Install both parts: the PC app and the phone app. The links below always point to the latest version.</p>
+      <p class="sub">Start with the PC app. On the phone, install the Android app or use the browser. The links below always point to the latest version.</p>
       <div class="dl">
         <div class="card">
           <h3><span class="ic" data-ic="windows"></span>Windows</h3>
@@ -209,8 +227,18 @@
           </ul>
           <a class="btn btn-primary" data-goatcounter-click="baixar-apk" href="https://github.com/CastanCarvalho/OwnPadApp/releases/latest/download/OwnPad.apk"><span class="ic" data-ic="download" data-cor="currentColor"></span>Download APK</a>
         </div>
+        <div class="card">
+          <h3><span class="ic" data-ic="x:world"></span>Browser</h3>
+          <div class="meta">Nothing to install on the phone</div>
+          <ul>
+            <li>Needs only the PC app, with <strong>No navegador do celular</strong> (In the phone's browser) turned on under Pad.</li>
+            <li>The PC confirms each new phone before letting it in.</li>
+            <li>Use it on networks you trust. On Android we recommend the app, which is better protected.</li>
+            <li>Not tested on an iPhone yet.</li>
+          </ul>
+          <a class="btn btn-ghost" href="support.html#browser">See how to use it</a>
+        </div>
       </div>
-      <p class="note">Don't want to install anything on the phone? The deck also opens in the browser, over Wi‑Fi: <a href="support.html#browser">how to use it</a>. The Android app is better protected and is what we recommend.</p>
       <p class="note">Older versions and release notes: <a href="https://github.com/CastanCarvalho/OwnPadApp/releases">all releases</a>. The app is currently in Brazilian Portuguese.</p>
     </div>
   </section>

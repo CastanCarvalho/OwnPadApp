@@ -43,7 +43,7 @@ header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; 
 header.top nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 header.top nav a:hover, header.top nav a[aria-current] { color: var(--text); }
-@media (max-width: 640px) { header.top nav .opt { display: none; } }
+@media (max-width: 760px) { header.top nav .opt { display: none; } }
 
 /* Botões */
 .btn {
@@ -140,12 +140,23 @@ h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; margin: 0 0 14px; le
 .violet { background: #4527c9; border: 0 !important; }
 .violet p { color: #e6e0ff; }
 .violet .frame { border-color: #0c0a18; box-shadow: none; }
+/* App e navegador, lado a lado: o mesmo deck */
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.versus figure { margin: 0; display: grid; grid-template-rows: 1fr auto; }
+.versus .frame { align-self: end; }
+.versus figcaption { padding: 22px 8px 0; }
+.versus h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 24px; }
+.versus figcaption p { margin: 0; font-size: 17px; }
+.tab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px; background: #23242e; color: #c3c5d3; font-size: 13px; line-height: 1.3; }
+.btn-light { background: #fff; color: #2d1a8c; }
+.btn-light:hover { background: #e6e0ff; }
 .spec { margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .spec dt { font: 600 clamp(28px, 2.8vw, 36px)/1.1 var(--title); letter-spacing: -.02em; color: var(--accent-text); }
 .spec dd { margin: 10px 0 0; color: var(--muted); }
 @media (max-width: 900px) {
   section.block { padding: 60px 0; }
   .head, .duo { grid-template-columns: minmax(0, 1fr); }
+  .versus { grid-template-columns: minmax(0, 1fr); }
   .flip .frame { order: 0; }
   .wrap + .duo { margin-top: 60px; }
   .spec { grid-template-columns: 1fr 1fr; }
