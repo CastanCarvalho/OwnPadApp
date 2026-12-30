@@ -33,10 +33,11 @@
     <h1>Política de privacidade</h1>
     <p class="updated">Última atualização: 29 de dezembro de 2026</p>
 
-    <p>Esta política vale para o app <strong>OwnPad</strong> para Android (pacote <code>app.ownpad</code>) e para o app <strong>OwnPad</strong> para Windows. Em resumo: <strong>o app OwnPad não coleta, não vende e não compartilha nenhum dado seu.</strong> Não há conta, servidor próprio, anúncios, análise de uso nem relatórios de falha enviados pela internet. Tudo o que o app guarda fica nos seus próprios aparelhos. O único acesso do app à internet é a consulta por versões novas no Windows (seção 6), que você pode desligar. Só recebemos dados seus se você decidir falar com o suporte (seção 7).</p>
+    <p>Esta política vale para o app <strong>OwnPad</strong> para Android (pacote <code>app.ownpad</code>) e para o app <strong>OwnPad</strong> para Windows, inclusive o deck aberto no navegador do celular. Em resumo: <strong>o app OwnPad não coleta, não vende e não compartilha nenhum dado seu.</strong> Não há conta, servidor próprio, anúncios, análise de uso nem relatórios de falha enviados pela internet. Tudo o que o app guarda fica nos seus próprios aparelhos. O único acesso do app à internet é a consulta por versões novas no Windows (seção 6), que você pode desligar. Só recebemos dados seus se você decidir falar com o suporte (seção 7).</p>
 
     <h2>1. Como o OwnPad funciona</h2>
     <p>O app do celular mostra botões e sliders e envia seus toques para o app do PC, que executa as ações. Os dois conversam <strong>somente pela sua rede local</strong> (o mesmo Wi‑Fi), por uma conexão criptografada (TLS) que só é aceita entre aparelhos que você pareou e confirmou no PC. Nenhum toque, perfil ou dado do deck passa por servidores do OwnPad ou de terceiros.</p>
+    <p id="navegador"><strong>Deck no navegador (opcional, desligado por padrão):</strong> se você ligar essa opção no app do PC, o deck também abre no navegador do celular, sem instalar o app. O próprio PC entrega a página, pela sua rede local; ela não carrega nada da internet. Os toques e o conteúdo do deck vão criptografados, com uma chave que vem do QR code, e cada navegador novo precisa ser confirmado no PC. A página em si é aberta por HTTP, sem a proteção de um site HTTPS: alguém capaz de alterar o tráfego da sua rede poderia trocá‑la e controlar o deck. Por isso, use só em redes em que você confia. O app Android não tem essa limitação.</p>
 
     <h2>2. Dados guardados no celular</h2>
     <p>Ficam no armazenamento privado do app, que outros apps não conseguem ler, e são excluídos ao desinstalar o app. O app desativa o backup automático na nuvem do Android, então esses dados também não vão para o backup.</p>
@@ -46,15 +47,16 @@
       <tr><td>Imagens e ícones dos botões recebidos do seu PC</td><td>Mostrar os botões sem baixá-los de novo a cada conexão</td></tr>
       <tr><td>Preferências da tela (como a rotação e as animações)</td><td>Lembrar suas escolhas</td></tr>
     </table>
+    <p><strong>Se você usar o deck no navegador</strong>, ficam no armazenamento do navegador, só para o endereço do seu PC: o nome do PC, identificadores aleatórios, uma credencial de acesso (parte dela troca a cada conexão) e a posição da tela. Servem para reconectar sem confirmar de novo. As imagens dos botões não são gravadas. Extensões do navegador com acesso à página poderiam ler esses dados. Eles somem quando você limpa os dados desse endereço no navegador. A página não usa cookies nem conta visitas.</p>
 
     <h2>3. Dados guardados no PC</h2>
     <p>Ficam na pasta <code>%APPDATA%\OwnPad</code> do seu usuário do Windows e não são enviados a lugar nenhum.</p>
     <table>
       <tr><th>Dado</th><th>Para quê</th></tr>
       <tr><td>Certificado e chave do PC (a chave é protegida pelo Windows)</td><td>Criptografar a conexão com os celulares</td></tr>
-      <tr><td>Celulares pareados: nome do aparelho, quando foi visto por último e apenas um <em>hash</em> do segredo de acesso</td><td>Reconhecer os celulares que você permitiu</td></tr>
+      <tr><td>Celulares pareados e navegadores autorizados: nome do aparelho (no navegador, algo como "Chrome no Android"), quando foi visto por último e apenas um <em>hash</em> do segredo de acesso</td><td>Reconhecer os que você permitiu e bloquear um acesso de navegador que tenha sido copiado</td></tr>
       <tr><td>Perfis, botões, ícones e imagens que você criar</td><td>O funcionamento do deck</td></tr>
-      <tr><td>Preferências da janela (tema, cor, iniciar com o Windows)</td><td>Lembrar suas escolhas</td></tr>
+      <tr><td>Preferências (tema, cor, iniciar com o Windows, deck no navegador ligado)</td><td>Lembrar suas escolhas</td></tr>
       <tr><td>Consumo do Claude, só se você ligar essa opção: porcentagem usada dos limites de 5 horas e da semana, sua evolução e quando cada limite zera</td><td>Mostrar esses números nos widgets</td></tr>
       <tr><td>Registros de funcionamento (logs) diários, que podem conter nomes e endereços na rede local dos aparelhos</td><td>Ajudar a resolver problemas; ficam só no PC e só são vistos por alguém se você mesmo enviá-los</td></tr>
     </table>
@@ -73,6 +75,7 @@
 
     <h2>5. Na sua rede local</h2>
     <p>Para que o celular encontre o PC, o app do PC anuncia na rede local (por mDNS) o nome do PC e a porta do OwnPad. Esse anúncio só alcança aparelhos da mesma rede. A conexão em si só é aceita de celulares pareados e confirmados por você.</p>
+    <p>Com o deck no navegador ligado, o PC também responde na rede local ao endereço mostrado no QR code. Quem abrir esse endereço vê só uma página vazia de conteúdo, sem o seu deck, enquanto você não permitir. Ao desligar a opção, o endereço para de responder.</p>
 
     <h2>6. Compartilhamento com terceiros</h2>
     <p>O app não compartilha nenhum dado seu. O OwnPad não usa bibliotecas de anúncios, análise de uso, rastreamento ou relatórios de falha. Se você criar um botão que abre um site ou um programa, quem trata os dados a partir daí é aquele site ou programa, sob a política dele.</p>
@@ -89,8 +92,8 @@
 
     <h2 id="apagar">8. Como apagar seus dados</h2>
     <ul>
-      <li><strong>Remover um celular:</strong> no app do PC, em Início › celulares pareados › ⋯ › Remover. Ele perde o acesso na hora.</li>
-      <li><strong>No celular:</strong> desinstale o app ou limpe os dados dele nas configurações do Android.</li>
+      <li><strong>Remover um celular ou navegador:</strong> no app do PC, em Início › Celulares › ⋯ › Remover. Ele perde o acesso na hora.</li>
+      <li><strong>No celular:</strong> desinstale o app ou limpe os dados dele nas configurações do Android. No navegador, limpe os dados do endereço do PC.</li>
       <li><strong>No PC:</strong> desinstale o OwnPad e apague a pasta <code>%APPDATA%\OwnPad</code>.</li>
     </ul>
     <p>Os dados do app não ficam conosco. Para apagar um chamado de suporte, veja a <a href="#suporte">seção 7</a>.</p>

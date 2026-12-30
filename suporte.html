@@ -40,13 +40,24 @@
     <h2>Primeiros passos</h2>
     <ol>
       <li><a href="./#baixar">Baixe e instale</a> o OwnPad no PC e no celular.</li>
-      <li>No PC, clique no ícone do OwnPad na bandeja e abra <strong>Parear celular</strong>.</li>
+      <li>No PC, clique no ícone do OwnPad na bandeja e abra <strong>Conectar app Android</strong> (até o PC 0.0.34, "Parear celular").</li>
       <li>No celular, abra o OwnPad e leia o QR code (ou leia com a câmera do sistema).</li>
       <li>No PC, responda <strong>Permitir</strong> na janela "Permitir este celular?".</li>
       <li>Monte seus botões em <strong>Editor</strong> no app do PC e salve.</li>
     </ol>
 
+    <h2 id="navegador">Usar no navegador, sem instalar o app</h2>
+    <p>A partir do PC 0.0.43. No Android, o app é o caminho recomendado: a conexão é mais protegida e a tela fica acesa sozinha. No iPhone ainda não testamos.</p>
+    <ol>
+      <li>No PC, abra o OwnPad, vá em <strong>Pad</strong> e ligue <strong>No navegador do celular</strong>.</li>
+      <li>Com o celular na mesma rede, leia o QR code com a câmera e abra o link.</li>
+      <li>No PC, responda <strong>Permitir</strong>. Na próxima vez, o mesmo celular entra direto.</li>
+      <li>No celular, toque em <strong>Toque para começar</strong>: a tela fica cheia, se o navegador deixar, e não apaga.</li>
+    </ol>
+    <p>Use só em redes em que você confia. Para tirar o acesso, remova o navegador em Início › Celulares, ou desligue a opção.</p>
+
     <h2>Problemas comuns</h2>
+    <details><summary>O navegador mostra "Acesso bloqueado por segurança"</summary><p>A autorização daquele navegador foi usada em dois lugares, e alguém pode ter copiado. Leia de novo o QR code em Pad › No navegador do celular e responda Permitir. Se você não reconhece o aparelho, remova em Início › Celulares.</p></details>
     <details><summary>O celular não encontra o PC</summary>
       <ul>
         <li>Os dois precisam estar na mesma rede Wi‑Fi. Redes de visitantes e alguns roteadores com "isolamento de clientes" impedem a conexão.</li>
@@ -54,7 +65,7 @@
         <li>No Android 17 ou mais novo, permita o acesso à rede local quando o app pedir (ou em Configurações › Apps › OwnPad › Permissões).</li>
       </ul>
     </details>
-    <details><summary>O QR code expirou</summary><p>Cada QR vale por 5 minutos e uma única vez. Saia e entre de novo em "Parear celular" para gerar outro.</p></details>
+    <details><summary>O QR code expirou</summary><p>Cada QR vale por 5 minutos e uma única vez. Saia e entre de novo em "Conectar app Android" para gerar outro. O código do deck no navegador se renova sozinho.</p></details>
     <details><summary>O Windows diz "O Windows protegeu o computador"</summary><p>O instalador ainda não tem assinatura digital paga. Clique em <em>Mais informações</em> › <em>Executar assim mesmo</em>. Baixe sempre deste site ou da página de versões no GitHub.</p></details>
     <details><summary>O Android não deixa instalar o APK</summary><p>Ao abrir o arquivo, o Android pede para permitir "instalar apps desconhecidos" para o navegador ou gerenciador de arquivos. Permita só para essa instalação, se preferir.</p></details>
     <details><summary>Os botões do OBS não funcionam</summary><p>No OBS Studio, abra Ferramentas › Configurações do servidor WebSocket e ligue o servidor. O OwnPad conecta sozinho ao OBS no mesmo PC.</p></details>
