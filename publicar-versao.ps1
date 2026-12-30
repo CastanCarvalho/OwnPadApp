@@ -3,9 +3,10 @@
 #
 # Uso (nesta pasta):  powershell -ExecutionPolicy Bypass -File .\publicar-versao.ps1
 #   -Notas "texto"   notas da versão (opcional)
+#   -NotasApp "texto" notas do app Android (opcional)
 #   -Rascunho        cria como rascunho, sem publicar
 
-param([string]$Notas = "", [switch]$Rascunho)
+param([string]$Notas = "", [string]$NotasApp = "", [switch]$Rascunho)
 $ErrorActionPreference = "Stop"
 
 $repo   = "CastanCarvalho/OwnPadApp"
@@ -30,12 +31,14 @@ $tag    = "pc-$verPc-android-$verApp"
 # latest.json: o que o app do PC lê para saber que há versão nova
 $setup  = Join-Path $tmp "OwnPad-Setup-x64.exe"
 $env:OWNPAD_NOTAS = $Notas
+$env:OWNPAD_NOTAS_APP = $NotasApp
 & node (Join-Path $fonte "tools\atualizacao\gerar.mjs") --exe $setup --versao $verPc `
-  --url "https://github.com/$repo/releases/download/$tag/OwnPad-Setup-x64.exe" --saida $tmp
+  --url "https://github.com/$repo/releases/download/$tag/OwnPad-Setup-x64.exe" --saida $tmp --app $verApp
 if ($LASTEXITCODE) { throw "latest.json nao foi gerado" }
 
 $titulo = "PC $verPc - Android $verApp"
 $corpo  = "PC: $verPc`nAndroid: $verApp`n`n$Notas"
+if ($NotasApp) { $corpo += "`n`nApp Android:`n$NotasApp" }
 
 Write-Host "Publicando $titulo (tag $tag)"
 $ghArgs = @("release", "create", $tag,
